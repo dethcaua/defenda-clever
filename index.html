@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Defenda Clever: baixe o jogo e apoie a live</title>
+  <meta name="description" content="Baixe o Defenda Clever para Android e PC. Se quiser, mande um Pix com mensagem e o Sargento lê na live.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://dethcaua.github.io/defenda-clever/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Defenda Clever: baixe o jogo e apoie a live">
+  <meta property="og:description" content="Para Android e PC. De dia você constrói, de noite você aguenta.">
+  <meta property="og:url" content="https://dethcaua.github.io/defenda-clever/">
+  <meta property="og:image" content="https://dethcaua.github.io/defenda-clever/og.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1309">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preload" href="pixelify.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:Pixelify;src:url(pixelify.woff2) format("woff2");font-weight:400 700;font-display:swap}
+    @font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+    :root{--noite:#0b1309;--claro:#f6eed9;--calmo:#d0c6a9;--ouro:#ffd34d;--borda:#1a0f06;--tinta:#2b190b}
+    *{box-sizing:border-box;margin:0}
+    html{-webkit-text-size-adjust:100%}
+    body{min-height:100svh;background:var(--noite);color:var(--claro);font:500 1.0625rem/1.5 Nunito,system-ui,sans-serif}
+    .foto{position:absolute;inset:0 0 auto;width:100%;height:340px;object-fit:cover;object-position:50% 40%}
+    .foto-sombra{position:absolute;inset:0 0 auto;height:341px;background:linear-gradient(180deg,rgba(11,19,9,.55),rgba(11,19,9,.72) 55%,var(--noite))}
+    main{position:relative;max-width:30rem;margin:0 auto;padding:1.25rem 1.25rem 3rem}
+    .marca{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.125rem;text-shadow:0 2px 0 var(--borda)}
+    h1{margin-top:2.4rem;font:700 clamp(2.4rem,11.5vw,3.3rem)/1.02 Pixelify,ui-monospace,monospace;font-variant-ligatures:none;text-wrap:balance;text-shadow:0 4px 0 var(--borda)}
+    .sub{margin-top:.9rem;font-size:1.125rem;max-width:34ch}
+    label{display:flex;justify-content:space-between;gap:1rem;margin-top:1.75rem;font-weight:800}
+    label span{font-weight:600;color:var(--calmo)}
+    input{width:100%;min-height:56px;margin-top:.5rem;padding:.6rem .9rem;font:600 1.125rem Nunito,sans-serif;color:var(--tinta);background:var(--claro);border:3px solid var(--borda);border-radius:8px}
+    input::placeholder{color:#6d5a41}
+    button{width:100%;min-height:60px;margin-top:1rem;font:800 1.25rem Nunito,sans-serif;color:var(--tinta);background:var(--ouro);border:3px solid var(--borda);border-radius:8px;box-shadow:0 5px 0 var(--borda);cursor:pointer;transition:transform .14s ease-out,box-shadow .14s ease-out}
+    button:hover{background:#ffe07a}
+    button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--borda)}
+    h2{margin-top:3rem;font:600 clamp(1.8rem,8.5vw,2.4rem)/1.05 Pixelify,ui-monospace,monospace;font-variant-ligatures:none;text-wrap:balance}
+    .baixar{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;margin-top:1rem;padding:.5rem 1rem;font-weight:800;font-size:1.25rem;line-height:1.2;text-align:center;text-decoration:none;color:var(--tinta);background:var(--ouro);border:3px solid var(--borda);border-radius:8px;box-shadow:0 5px 0 var(--borda);transition:transform .14s ease-out,box-shadow .14s ease-out}
+    .baixar small{font-size:.9375rem;font-weight:700}
+    .baixar.pc{background:var(--claro)} .baixar:hover{background:#ffe07a} .baixar.pc:hover{background:#fff}
+    .baixar:active{transform:translateY(4px);box-shadow:0 1px 0 var(--borda)}
+    h1+.sub+.baixar{margin-top:1.6rem}
+    details{margin-top:1.1rem} summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:5px} details li{margin-top:0}
+    details ol{margin-top:.5rem}
+    a{color:inherit}
+    button.simples{min-height:48px;margin-top:.6rem;font-size:1rem;color:var(--claro);background:none;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:5px}
+    :focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:6px}
+    #aviso{min-height:1.6em;margin-top:1rem;font-weight:800;color:#a8f08a;text-align:center}
+    #aviso.mal{color:#ffb39e}
+    #manual{width:100%;height:7rem;margin-top:.6rem;padding:.7rem;font:500 1rem/1.4 ui-monospace,monospace;color:var(--tinta);background:var(--claro);border:0;border-radius:8px;resize:none}
+    ol{margin-top:1.25rem;padding:0;list-style:none;counter-reset:p;display:grid;gap:.9rem}
+    li{counter-increment:p;display:grid;grid-template-columns:2rem 1fr;gap:.6rem}
+    li::before{content:counter(p);font-weight:800;font-size:1.25rem;line-height:1.3;color:var(--ouro)}
+    .miudo{margin-top:1.75rem;font-size:1rem;color:var(--calmo)}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <img class="foto" src="noite-720.webp" alt="" fetchpriority="high"><div class="foto-sombra" aria-hidden="true"></div>
+  <main>
+    <div class="marca"><img src="icone.webp" width="40" height="40" alt="">Defenda Clever</div>
+    <h1>Defenda Clever</h1>
+    <p class="sub">De dia você constrói. De noite você aguenta. Baixe e jogue, até sem internet.</p>
+    <a class="baixar" href="https://github.com/dethcaua/defenda-clever/releases/latest/download/DefendaClever.apk">Baixar para Android<small>2,9 MB, Android 7 ou mais novo</small></a>
+    <a class="baixar pc" href="https://github.com/dethcaua/defenda-clever/releases/latest/download/DefendaClever-PC.zip">Baixar para PC<small>12,8 MB, Windows</small></a>
+    <p class="miudo" id="dentro" hidden>Não baixou? Toque nos três pontinhos lá em cima e escolha abrir no navegador.</p>
+    <details><summary>Como instalar no Android</summary><ol>
+      <li>Toque em Baixar para Android e abra o arquivo quando terminar.</li>
+      <li>Se o celular pedir, permita instalar por esse navegador. O aviso aparece porque o jogo ainda não está na Play Store.</li>
+      <li>Toque em Instalar e jogue.</li>
+    </ol></details>
+    <details><summary>Como abrir no PC</summary><ol>
+      <li>Clique com o botão direito no arquivo e escolha Extrair tudo.</li>
+      <li>Abra a pasta e dê dois cliques em JOGAR.bat.</li>
+      <li>Se o Windows mostrar um aviso, confira se você baixou por esta página antes de confirmar.</li>
+    </ol></details>
+    <p class="miudo">Ainda não tem para iPhone.</p>
+
+    <h2>Quer ajudar? Mande um Pix</h2>
+    <p class="sub">Ajuda quem quer: o jogo é o mesmo pra todo mundo. Escreva uma mensagem e o Sargento lê ao vivo.</p>
+
+    <label for="msg">Sua mensagem <span id="conta">37 letras</span></label>
+    <input id="msg" maxlength="37" autocomplete="off" enterkeyhint="done" placeholder="Ex.: Salve, Sargento!">
+    <button id="copiar" type="button">Copiar Pix</button>
+    <button id="chave" class="simples" type="button">Copiar só a chave</button>
+    <p id="aviso" role="status" aria-live="polite"></p>
+    <textarea id="manual" readonly hidden aria-label="Código do Pix para copiar"></textarea>
+
+    <ol>
+      <li>Abra o app do seu banco e entre em Pix.</li>
+      <li>Escolha “Pix copia e cola” e cole.</li>
+      <li>Coloque o valor que quiser, confira o nome e pague.</li>
+    </ol>
+    <p class="miudo">Escreva também a mensagem no chat da live: nem todo banco mostra ela pra gente.</p>
+    <p class="miudo">O Pix é um apoio ao canal e não dá vantagem no jogo. Se você é menor de idade, peça antes pra quem cuida de você.</p>
+  </main>
+  <script>
+  {
+    const CHAVE = '1b0f7870-93b9-4dc0-ad76-c14a49c50d84', MAX = 37;   // chave aleatória do dono; 37 = o que sobra no campo 26 do Pix (99 letras)
+    const $ = id => document.getElementById(id), campo = (i, v) => i + String(v.length).padStart(2, '0') + v;
+    const limpa = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7e]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX);   // o Pix só leva letra simples
+    const crc = s => { let c = 0xFFFF; for (const ch of s) { c ^= ch.charCodeAt(0) << 8; for (let i = 0; i < 8; i++) c = (c & 0x8000 ? c << 1 ^ 0x1021 : c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); };
+    function codigo(texto) {
+      const m = limpa(texto), p = campo('00', '01') + campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', CHAVE) + (m ? campo('02', m) : ''))
+        + campo('52', '0000') + campo('53', '986') + campo('58', 'BR') + campo('59', 'DEFENDA CLEVER') + campo('60', 'BRASIL') + campo('62', campo('05', '***')) + '6304';
+      return p + crc(p);
+    }
+    async function copiar(t, ok) {
+      let foi = false;
+      try { await navigator.clipboard.writeText(t); foi = true; } catch (e) {                                  // o navegador de dentro do TikTok às vezes não deixa
+        const a = document.createElement('textarea'); a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.appendChild(a);
+        a.select(); a.setSelectionRange(0, t.length); try { foi = document.execCommand('copy'); } catch (e2) {} a.remove();
+      }
+      $('aviso').className = foi ? '' : 'mal'; $('manual').hidden = foi;
+      $('aviso').textContent = foi ? ok : 'Não deu pra copiar sozinho. Segure o dedo no código e copie:';
+      if (!foi) { $('manual').value = t; $('manual').focus(); $('manual').select(); }
+    }
+    $('copiar').onclick = () => copiar(codigo($('msg').value), 'Pix copiado! Agora cole no app do banco.');
+    $('chave').onclick = () => copiar(CHAVE, 'Chave copiada! No banco, cole como chave Pix.');
+    $('msg').oninput = () => { const n = MAX - $('msg').value.length; $('conta').textContent = n === 1 ? '1 letra' : n ? n + ' letras' : 'cheio'; $('aviso').textContent = ''; $('manual').hidden = true; };
+    $('msg').onkeydown = e => { if (e.key === 'Enter') $('msg').blur(); };
+    if (/tiktok|musical_ly|bytedance|instagram|fban|fbav/i.test(navigator.userAgent)) $('dentro').hidden = false;   // navegador de dentro do app: às vezes não baixa arquivo
+    window.codigoPix = codigo;
+  }
+  </script>
+</body>
+</html>
