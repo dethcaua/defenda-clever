@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte seu personagem do Defenda Clever</title>
+  <meta name="description" content="Escolha rosto, cabelo, roupa e mochila do seu boneco e mande a imagem pro Sargento colocar na live.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://dethcaua.github.io/defenda-clever/personagem.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Monte seu personagem do Defenda Clever">
+  <meta property="og:description" content="Escolha rosto, cabelo, roupa e mochila do seu boneco na live.">
+  <meta property="og:url" content="https://dethcaua.github.io/defenda-clever/personagem.html">
+  <meta property="og:image" content="https://dethcaua.github.io/defenda-clever/og.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1309">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preload" href="pixelify.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:Pixelify;src:url(pixelify.woff2) format("woff2");font-weight:400 700;font-display:swap}
+    @font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+    :root{--noite:#0b1309;--mato:#18240f;--claro:#f6eed9;--calmo:#d0c6a9;--ouro:#ffd34d;--borda:#1a0f06;--tinta:#2b190b;--linha:#3d4a2c}
+    *{box-sizing:border-box;margin:0}
+    html{-webkit-text-size-adjust:100%}
+    body{min-height:100svh;background:var(--noite);color:var(--claro);font:500 1.0625rem/1.5 Nunito,system-ui,sans-serif}
+    a{color:inherit}
+    main{max-width:66rem;margin:0 auto;padding:.5rem 1rem 3rem}
+    .volta{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px}
+    h1{font:700 clamp(2rem,9vw,3rem)/1.04 Pixelify,ui-monospace,monospace;font-variant-ligatures:none;text-wrap:balance;text-shadow:0 4px 0 var(--borda)}
+    .sub{margin:.5rem 0 1rem;max-width:44ch;color:var(--calmo)}
+    button,input{font:inherit;color:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+    .palco{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:0 1rem .6rem;background:var(--noite)}
+    .cena{position:relative;border:3px solid var(--borda);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,rgba(11,19,9,.25),rgba(11,19,9,.5)),url(noite-720.webp) 50% 62%/cover}
+    #boneco{display:block;width:100%;height:clamp(170px,29svh,250px)}
+    .cena button{position:absolute;bottom:.5rem;min-height:44px;padding:0 .9rem;font-weight:800;color:var(--claro);background:rgba(11,19,9,.86);border:2px solid var(--linha);border-radius:8px}
+    #sortear{left:.5rem} #andar{right:.5rem}
+    #andar[aria-pressed=true]{color:var(--tinta);background:var(--ouro);border-color:var(--ouro)}
+    .abas{display:grid;grid-template-columns:repeat(5,1fr);gap:.25rem;margin-top:.6rem}
+    .abas button{min-height:46px;padding:0 .1rem;font-weight:800;font-size:.9375rem;background:var(--mato);border:2px solid transparent;border-radius:8px}
+    .abas button[aria-selected=true]{color:var(--tinta);background:var(--claro)}
+    h2{margin:1.25rem 0 .5rem;font-size:1.125rem;font-weight:800}
+    h2 span{font-weight:600;color:var(--calmo)}
+    .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.5rem}
+    .ops button{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.3rem .2rem .5rem;font-weight:700;font-size:.875rem;line-height:1.15;background:var(--mato);border:3px solid transparent;border-radius:10px;text-wrap:balance}
+    .ops button canvas{width:76px;height:76px}
+    .ops.frase{grid-template-columns:repeat(3,1fr)} .ops.frase button{min-height:48px;justify-content:center;padding:.4rem}
+    .ops button:hover{background:#223117}
+    .ops button[aria-pressed=true],.cores button[aria-pressed=true]{border-color:var(--ouro)}
+    .cores{display:flex;flex-wrap:wrap;gap:.4rem}
+    .cores button{width:46px;height:46px;padding:4px;background:none;border:3px solid transparent;border-radius:50%}
+    .cores i{display:block;width:100%;height:100%;border-radius:50%;border:2px solid rgba(246,238,217,.4)}
+    .fim{margin-top:2rem;padding:1.1rem;background:var(--mato);border-radius:12px}
+    .fim h2{margin-top:0;font:600 1.75rem/1.1 Pixelify,ui-monospace,monospace;font-variant-ligatures:none}
+    label{display:block;margin-top:.6rem;font-weight:800}
+    input{width:100%;min-height:54px;margin-top:.35rem;padding:.5rem .9rem;font-weight:600;font-size:1.125rem;color:var(--tinta);background:var(--claro);border:3px solid var(--borda);border-radius:8px}
+    input::placeholder{color:#6d5a41}
+    .forte{width:100%;min-height:58px;margin-top:.9rem;font-weight:800;font-size:1.1875rem;color:var(--tinta);background:var(--ouro);border:3px solid var(--borda);border-radius:8px;box-shadow:0 5px 0 var(--borda);transition:transform .14s ease-out,box-shadow .14s ease-out}
+    .forte:hover{background:#ffe07a} .forte:active{transform:translateY(4px);box-shadow:0 1px 0 var(--borda)}
+    .erro{min-height:1.5em;margin-top:.35rem;font-weight:700;color:#ffb39e}
+    dialog{width:min(30rem,calc(100vw - 1.5rem));max-height:calc(100svh - 1.5rem);margin:auto;padding:1rem;overflow:auto;color:var(--claro);background:var(--mato);border:3px solid var(--linha);border-radius:12px}
+    dialog::backdrop{background:rgba(5,9,4,.82)}
+    dialog h2{margin:0 0 .6rem;font:600 1.75rem/1.1 Pixelify,ui-monospace,monospace;font-variant-ligatures:none}
+    #cartao{display:block;width:auto;max-width:100%;height:min(52svh,30rem);aspect-ratio:4/5;margin:0 auto;border-radius:8px}
+    dialog ol{margin-top:.9rem;padding-left:1.4rem} dialog li{margin:.2rem 0}
+    .claro{width:100%;min-height:50px;margin-top:.6rem;font-weight:800;background:none;border:2px solid var(--calmo);border-radius:8px}
+    a.claro{display:flex;align-items:center;justify-content:center;text-decoration:none}
+    #foi{min-height:1.5em;margin-top:.5rem;font-weight:800;text-align:center;color:#a8f08a}
+    @media (min-width:860px){
+      .mesa{display:grid;grid-template-columns:22rem 1fr;gap:2rem;align-items:start}
+      .palco{top:1rem;margin:0;padding:0} #boneco{height:23rem} .ops{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
+      #painel{min-height:30rem} #painel h2:first-child{margin-top:0}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="volta" href="./">Voltar pra página do jogo</a>
+    <h1>Monte seu personagem</h1>
+    <p class="sub">Deixe do seu jeito e mande a imagem pro Sargento. Ele coloca o boneco no jogo da live.</p>
+    <div class="mesa">
+      <div class="palco">
+        <div class="cena">
+          <canvas id="boneco" role="img" aria-label="Seu personagem"></canvas>
+          <button id="sortear" type="button">Sortear</button>
+          <button id="andar" type="button" aria-pressed="false">Andar</button>
+        </div>
+        <div class="abas" id="abas" role="tablist" aria-label="Partes do personagem"></div>
+      </div>
+      <div>
+        <div id="painel" role="tabpanel"></div>
+        <form class="fim" id="fim" novalidate>
+          <h2>Ficou bom?</h2>
+          <label for="arroba">Seu @ no TikTok</label>
+          <input id="arroba" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="@seunome" aria-describedby="erro">
+          <p class="erro" id="erro" role="alert"></p>
+          <button class="forte">Gerar minha imagem</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="pronto" aria-labelledby="tPronto">
+    <h2 id="tPronto">Esse é você</h2>
+    <img id="cartao" width="1080" height="1350" alt="">
+    <ol>
+      <li>Salve a imagem ou tire um print. O código tem que aparecer.</li>
+      <li>Mande no grupo do WhatsApp ou no Discord.</li>
+      <li>O Sargento coloca no jogo, e o boneco fica salvo no seu @.</li>
+    </ol>
+    <button class="forte" id="salvar" type="button">Salvar imagem</button>
+    <button class="claro" id="copiar" type="button">Copiar @ e código</button>
+    <a class="claro" href="https://discord.gg/FznpGhrtYK" target="_blank" rel="noopener">Abrir o Discord</a>
+    <p id="foi" role="status"></p>
+    <button class="claro" id="mudar" type="button">Mudar alguma coisa</button>
+  </dialog>
+
+  <script src="boneco.js"></script>
+  <script>
+  {
+    const $ = id => document.getElementById(id), B = window.Boneco, P = B.pecas, parado = matchMedia('(prefers-reduced-motion: reduce)');
+    const op = k => P[k].ops.map((x, i) => [i, x.nome]).filter(([i]) => !(B.fora[k] || []).includes(i));
+    const cor = k => B.cores.map((c, i) => [i, c[2], c[0]]);
+    // [campo, título, opções, jeito]; jeito: rosto (de perto), corpo (inteiro), cor, frase. so: só aparece quando a peça existe
+    const ABAS = [
+      ['Rosto', [['pele', 'Pele', B.peles.map((c, i) => [i, B.nomes.pele[i], c]), 'cor'], ['rosto', 'Expressão', op('rosto'), 'rosto'], ['ela', 'Traços', [[0, 'Neutro'], [1, 'Homem'], [2, 'Mulher']], 'frase'], ['barba', 'Barba', op('barba'), 'rosto']]],
+      ['Cabelo', [['cab', 'Cabelo', B.cabelos.map((n, i) => [i, n]), 'rosto'], ['tinta', 'Cor do cabelo', B.tintas.map((c, i) => [i, B.nomes.tinta[i], c]), 'cor'], ['cabeca', 'Na cabeça', op('cabeca'), 'rosto'], ['corCabeca', 'Cor do que vai na cabeça', cor(), 'cor', o => o.cabeca]]],
+      ['Roupa', [['traje', 'Roupa de cima', op('traje'), 'corpo'], ['roupa', 'Cor da roupa', B.roupas.map((c, i) => [i, B.nomes.roupa[i], c]), 'cor'], ['calca', 'Calça ou bermuda', op('calca'), 'perna', o => o.traje !== 5], ['corpo', 'Corpo', op('corpo'), 'corpo']]],
+      ['Costas', [['costas', 'Nas costas', op('costas'), 'corpo'], ['corCostas', 'Cor', cor(), 'cor', o => o.costas]]],
+      ['Marcas', [['marca', 'No rosto', op('marca'), 'rosto'], ['braco', 'Nos braços', op('braco'), 'corpo']]] ];
+    const CAMPOS = ABAS.flatMap(a => a[1]), PADRAO = { ela: 0, pele: 1, cab: 1, tinta: 1, rosto: 0, barba: 0, marca: 0, corpo: 0, cabeca: 0, corCabeca: 0, traje: 0, roupa: 0, calca: 0, braco: 0, costas: 1, corCostas: 4 };
+    const le = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, guarda = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+    let o = B.ler(location.hash.slice(1)) || B.ler(le('dc-boneco')) || { ...PADRAO }, aba = 0, andando = false, imagem = null;
+    const VER = { rosto: [3.3, -8.5], corpo: [2.45, -3.6], perna: [5.4, 6.2] };     // [zoom numa caixa de 76, o meio]
+
+    function desenha(tela, oo, zoom, meio, j) {                                // deixa o ponto (0, meio) do boneco no centro da tela
+      const c = tela.getContext('2d'); c.save(); c.clearRect(0, 0, tela.width, tela.height); c.translate(tela.width / 2, tela.height / 2); c.scale(zoom, zoom); c.translate(0, -meio); B.desenhar(c, oo, j); c.restore();
+    }
+    const dpr = () => Math.min(3, devicePixelRatio || 1);
+    function quadro(t) {
+      const T = $('boneco'), w = Math.round(T.clientWidth * dpr()), h = Math.round(T.clientHeight * dpr()); if (T.width !== w || T.height !== h) { T.width = w; T.height = h; }
+      const s = t / 1000, mexe = !parado.matches, passo = andando && mexe ? Math.sin(s * 9) : 0;
+      const c = T.getContext('2d'), z = h / 37; desenha(T, o, z, -4, { passo, respiro: mexe ? Math.sin(s * 2) : 0, piscou: mexe && s % 3.6 < .13 });
+      c.globalCompositeOperation = 'destination-over'; c.fillStyle = 'rgba(5,9,4,.5)'; c.beginPath(); c.ellipse(w / 2, h / 2 + 15.4 * z, 9.5 * z, 1.9 * z, 0, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over';
+    }
+    let pedido = 0; const roda = t => { quadro(t); pedido = parado.matches || document.hidden || $('pronto').open ? 0 : requestAnimationFrame(roda); }, acorda = () => { if (!pedido) pedido = requestAnimationFrame(roda); };
+
+    function painel() {
+      const foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.op : '', el = $('painel'); el.innerHTML = '';
+      for (const [k, titulo, ops, jeito, so] of ABAS[aba][1]) {
+        if (so && !so(o)) continue;
+        const h = document.createElement('h2'), d = document.createElement('div'); h.textContent = titulo; d.className = jeito === 'cor' ? 'cores' : jeito === 'frase' ? 'ops frase' : 'ops'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', titulo);
+        if (jeito === 'cor') { const s = document.createElement('span'); s.textContent = ' ' + (ops.find(x => x[0] === o[k]) || ['', ''])[1]; h.append(s); }
+        for (const [v, nome, c] of ops) {
+          const b = document.createElement('button'); b.type = 'button'; b.dataset.op = k + v; b.setAttribute('aria-pressed', o[k] === v); b.onclick = () => muda({ [k]: v });
+          if (jeito === 'cor') { const i = document.createElement('i'); i.style.background = c; b.title = nome; b.setAttribute('aria-label', nome); b.append(i); }
+          else if (jeito === 'frase') b.textContent = nome;
+          else { const t = document.createElement('canvas'), q = Math.round(76 * dpr()); t.width = t.height = q; t.setAttribute('aria-hidden', 'true'); const [z, m] = VER[jeito]; desenha(t, { ...o, ...(k === 'cab' || k === 'barba' || k === 'marca' ? { cabeca: 0 } : null), [k]: v }, z * q / 76, m, {}); b.append(t, nome); }
+          d.append(b);
+        }
+        el.append(h, d);
+      }
+      if (foco) el.querySelector(`[data-op="${foco}"]`)?.focus({ preventScroll: true });
+    }
+    function muda(x) {
+      if (x.cab || x.barba) { if ([1, 2, 3, 4, 9, 11].includes(o.cabeca) && x.cab) x.cabeca = 0; if ([7, 8, 9].includes(o.cabeca) && x.barba) x.cabeca = 0; }   // escolheu cabelo ou barba: tira o que estava tampando
+      o = { ...o, ...x }; guarda('dc-boneco', B.codigo(o)); painel(); if (parado.matches) acorda();
+    }
+    function abre(i, foca) { aba = i; [...$('abas').children].forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && foca) b.focus(); }); painel(); }
+    ABAS.forEach(([nome], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = nome; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'painel');
+      b.onclick = () => { abre(i); const y = $('painel').getBoundingClientRect().top - (innerWidth < 860 ? document.querySelector('.palco').offsetHeight : 16); if (y < 0) scrollBy(0, y); };
+      b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) abre((i + d + ABAS.length) % ABAS.length, true); }; $('abas').append(b);
+    });
+    $('sortear').onclick = () => {
+      const um = L => L[Math.floor(Math.random() * L.length)], x = { pele: o.pele, ela: o.ela }; for (const [k, , ops] of CAMPOS) if (!(k in x)) x[k] = um(ops)[0];
+      if (Math.random() < .6) x.cabeca = 0; if (Math.random() < .5 || x.ela === 2) x.barba = 0; if (Math.random() < .5) x.marca = 0; if (x.tinta > 5 && Math.random() < .7) x.tinta = 0;
+      o = { ...o, ...x }; muda({});
+    };
+    $('andar').onclick = () => { andando = !andando; $('andar').setAttribute('aria-pressed', andando); };
+
+    const limpa = t => t.toLowerCase().replace(/^.*tiktok\.com\/@/, '').replace(/[?/].*$/, '').replace(/[^a-z0-9._]/g, '').slice(0, 30);
+    const recado = () => `Meu boneco do Defenda Clever: @${limpa($('arroba').value)}, código ${B.codigo(o)}`;
+    const carrega = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+    async function cartao(quem) {                                              // 1080 x 1350: o boneco, o @ e o código grandes, pra ler até num print pequeno
+      const t = document.createElement('canvas'); t.width = 1080; t.height = 1350; const c = t.getContext('2d');
+      const [f] = await Promise.all([carrega('noite-720.webp'), document.fonts.load('800 60px Nunito')]);
+      c.fillStyle = '#18240f'; c.fillRect(0, 0, 1080, 1350);
+      if (f) { const k = Math.max(1080 / f.width, 1000 / f.height); c.drawImage(f, (1080 - f.width * k) / 2, (1000 - f.height * k) / 2, f.width * k, f.height * k); }
+      const g = c.createLinearGradient(0, 0, 0, 1000); g.addColorStop(0, 'rgba(11,19,9,.72)'); g.addColorStop(.35, 'rgba(11,19,9,.35)'); g.addColorStop(1, 'rgba(11,19,9,.6)'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1000);
+      c.textAlign = 'center'; c.fillStyle = '#ffd34d'; c.font = '800 68px Nunito'; c.fillText('Defenda Clever', 540, 108);
+      c.fillStyle = 'rgba(5,9,4,.5)'; c.beginPath(); c.ellipse(540, 934, 235, 44, 0, 0, 7); c.fill();
+      c.save(); c.translate(540, 660); c.scale(24, 24); B.desenhar(c, o, {}); c.restore();
+      c.fillStyle = '#0b1309'; c.fillRect(0, 1000, 1080, 350); c.fillStyle = '#ffd34d'; c.fillRect(0, 1000, 1080, 8);
+      let px = 84; do { c.font = `800 ${px}px Nunito`; px -= 4; } while (c.measureText('@' + quem).width > 980 && px > 30); c.fillStyle = '#f6eed9'; c.fillText('@' + quem, 540, 1112);
+      c.font = '800 104px Nunito'; c.fillStyle = '#ffd34d'; c.fillText(B.codigo(o), 540, 1250);
+      c.font = '700 34px Nunito'; c.fillStyle = '#d0c6a9'; c.fillText('código do boneco', 540, 1312);
+      return new Promise(r => t.toBlob(r, 'image/png'));
+    }
+    $('arroba').value = le('dc-arroba');
+    $('arroba').oninput = () => { $('erro').textContent = ''; $('arroba').removeAttribute('aria-invalid'); };
+    $('fim').onsubmit = async e => {
+      e.preventDefault(); const quem = limpa($('arroba').value);
+      if (quem.length < 2) { $('erro').textContent = 'Escreva seu @ pra gente saber de quem é o boneco.'; $('arroba').setAttribute('aria-invalid', 'true'); $('arroba').focus(); return; }
+      $('arroba').value = '@' + quem; guarda('dc-arroba', '@' + quem); $('arroba').blur();
+      imagem = new File([await cartao(quem)], `defenda-clever-${quem}.png`, { type: 'image/png' });
+      if ($('cartao').src) URL.revokeObjectURL($('cartao').src); $('cartao').src = URL.createObjectURL(imagem); $('cartao').alt = `Boneco de @${quem}, código ${B.codigo(o)}`;
+      $('foi').textContent = ''; $('salvar').textContent = podeMandar() ? 'Salvar ou mandar' : 'Salvar imagem'; $('pronto').showModal(); $('pronto').scrollTop = 0;
+    };
+    const podeMandar = () => { try { return matchMedia('(pointer: coarse)').matches && navigator.canShare({ files: [imagem] }); } catch { return false; } };
+    $('salvar').onclick = async () => {
+      if (podeMandar()) { try { return await navigator.share({ files: [imagem], text: recado() }); } catch (e) { if (e.name === 'AbortError') return; } }
+      const a = document.createElement('a'); a.href = $('cartao').src; a.download = imagem.name; a.click();
+      $('foi').textContent = /tiktok|musical_ly|bytedance|instagram|fban|fbav/i.test(navigator.userAgent) ? 'Se não baixou, tire um print dessa tela.' : 'Imagem salva nos downloads.';
+    };
+    $('copiar').onclick = async () => {
+      let foi = false; try { await navigator.clipboard.writeText(recado()); foi = true; } catch {
+        const a = document.createElement('textarea'); a.value = recado(); a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; $('pronto').append(a); a.select(); a.setSelectionRange(0, 999); try { foi = document.execCommand('copy'); } catch {} a.remove();
+      }
+      $('foi').textContent = foi ? 'Copiado. Agora cole no grupo.' : 'Não deu pra copiar. Tire um print da imagem.';
+    };
+    $('mudar').onclick = () => $('pronto').close(); $('pronto').addEventListener('close', acorda);
+    document.addEventListener('visibilitychange', acorda); addEventListener('resize', acorda); parado.addEventListener?.('change', acorda);
+    addEventListener('hashchange', () => { const x = B.ler(location.hash.slice(1)); if (x) { o = x; muda({}); } });
+    abre(0); acorda();
+  }
+  </script>
+</body>
+</html>
