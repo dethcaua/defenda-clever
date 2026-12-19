@@ -129,7 +129,7 @@
     const ABAS = [
       ['Rosto', [['pele', 'Pele', B.peles.map((c, i) => [i, B.nomes.pele[i], c]), 'cor'], ['rosto', 'Expressão', op('rosto'), 'rosto'], ['ela', 'Traços', [[0, 'Neutro'], [1, 'Homem'], [2, 'Mulher']], 'frase'], ['barba', 'Barba', op('barba'), 'rosto']]],
       ['Cabelo', [['cab', 'Cabelo', B.cabelos.map((n, i) => [i, n]), 'rosto'], ['tinta', 'Cor do cabelo', B.tintas.map((c, i) => [i, B.nomes.tinta[i], c]), 'cor'], ['cabeca', 'Na cabeça', op('cabeca'), 'rosto'], ['corCabeca', 'Cor do que vai na cabeça', cor(), 'cor', o => o.cabeca]]],
-      ['Roupa', [['traje', 'Roupa de cima', op('traje'), 'corpo'], ['roupa', 'Cor da roupa', B.roupas.map((c, i) => [i, B.nomes.roupa[i], c]), 'cor'], ['calca', 'Calça ou bermuda', op('calca'), 'perna', o => o.traje !== 5], ['corpo', 'Corpo', op('corpo'), 'corpo']]],
+      ['Roupa', [['traje', 'Roupa de cima', op('traje'), 'corpo'], ['roupa', 'Cor da roupa', B.roupas.map((c, i) => [i, B.nomes.roupa[i], c]), 'cor', o => o.traje !== 11], ['calca', 'Calça ou bermuda', op('calca'), 'perna', o => o.traje !== 5], ['corpo', 'Corpo', op('corpo'), 'corpo']]],
       ['Costas', [['costas', 'Nas costas', op('costas'), 'corpo'], ['corCostas', 'Cor', cor(), 'cor', o => o.costas]]],
       ['Marcas', [['marca', 'No rosto', op('marca'), 'rosto'], ['braco', 'Nos braços', op('braco'), 'corpo']]] ];
     const CAMPOS = ABAS.flatMap(a => a[1]), PADRAO = { ela: 0, pele: 1, cab: 1, tinta: 1, rosto: 0, barba: 0, marca: 0, corpo: 0, cabeca: 0, corCabeca: 0, traje: 0, roupa: 0, calca: 0, braco: 0, costas: 1, corCostas: 4 };
@@ -197,7 +197,7 @@
       c.save(); c.translate(540, 660); c.scale(24, 24); B.desenhar(c, o, {}); c.restore();
       c.fillStyle = '#0b1309'; c.fillRect(0, 1000, 1080, 350); c.fillStyle = '#ffd34d'; c.fillRect(0, 1000, 1080, 8);
       let px = 84; do { c.font = `800 ${px}px Nunito`; px -= 4; } while (c.measureText('@' + quem).width > 980 && px > 30); c.fillStyle = '#f6eed9'; c.fillText('@' + quem, 540, 1112);
-      c.font = '800 104px Nunito'; c.fillStyle = '#ffd34d'; c.fillText(B.codigo(o), 540, 1250);
+      px = 108; do { px -= 4; c.font = `800 ${px}px Nunito`; } while (c.measureText(B.codigo(o)).width > 1000 && px > 40); c.fillStyle = '#ffd34d'; c.fillText(B.codigo(o), 540, 1250);
       c.font = '700 34px Nunito'; c.fillStyle = '#d0c6a9'; c.fillText('código do boneco', 540, 1312);
       return new Promise(r => t.toBlob(r, 'image/png'));
     }
